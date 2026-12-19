@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0](https://github.com/crazyscot/littertray/compare/v1.1.1...v1.2.0)
+
+### 🐛 Bug Fixes
+
+- Avoid global mutex poisoning if a tray runner panics in sync mode - ([d8dccab](https://github.com/crazyscot/littertray/commit/d8dccabc26514c0727802a356284c776f5f08144))
+
+### ⚙️ Miscellaneous Tasks
+
+- *(ci)* Update ci config - ([3ce6c72](https://github.com/crazyscot/littertray/commit/3ce6c729536650948cf72b4182228fcc406f3242))
+- Update MSRV to 1.85, unpin lockfile - ([55ba2a0](https://github.com/crazyscot/littertray/commit/55ba2a07db921584f8d58d115d78037a56d87344))
+
+
 ## [1.1.1](https://github.com/crazyscot/littertray/compare/v1.1.0...v1.1.1)
 
 ### 🏗️ Build, packaging & CI
