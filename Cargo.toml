@@ -9,8 +9,10 @@ license = "MIT OR Apache-2.0"
 categories = ["development-tools", "filesystem"]
 repository = "https://github.com/crazyscot/littertray/"
 # async closures (LitterTray::try_with_async) require 1.85; std::fs:exists requires 1.81
-rust-version = "1.81.0"
-edition = "2021"
+rust-version = "1.85.0"
+edition = "2024"
+resolver = "2"
+
 
 [features]
 ## Enables support for async closures with the tokio runtime.
@@ -19,7 +21,7 @@ async = ["dep:tokio", "tokio?/sync"]
 
 [dependencies]
 # N.B. tokio 1.54 requires MSRV 1.85
-tokio = { optional = true, version = "1.53" }
+tokio = { optional = true, version = "1.54" }
 anyhow = "1.0.105"
 cfg-if = "1.0"
 document-features = "0.2.12"

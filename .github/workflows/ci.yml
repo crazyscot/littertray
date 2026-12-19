@@ -25,11 +25,7 @@ jobs:
       matrix:
         include:
           # MSRV must pass all checks
-          - rust-version: 1.81.0 # Base MSRV
-            features: ""
-            cache: true
-            may-fail: false
-          - rust-version: 1.85.0 # MSRV for async feature
+          - rust-version: 1.85.0 # MSRV
             features: --all-features
             cache: true
             may-fail: false
