@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1](https://github.com/crazyscot/littertray/compare/v1.1.0...v1.1.1)
+
+### 🏗️ Build, packaging & CI
+
+- Lock down github actions - ([16ab2bd](https://github.com/crazyscot/littertray/commit/16ab2bde9bfe41abd1c5875b9396ae2019b19aeb))
+
+### ⚙️ Miscellaneous Tasks
+
+- *(ci)* Update actions - ([ee03ae2](https://github.com/crazyscot/littertray/commit/ee03ae268daf7561d408d15c6c36aba992bc54b0))
+
+
 ## [1.1.0](https://github.com/crazyscot/littertray/compare/v1.0.0...v1.1.0)
 
 ### 🐛 Bug Fixes
