@@ -8,7 +8,6 @@
 //!
 //! ## Feature flags
 #![doc = document_features::document_features!()]
-#![cfg_attr(coverage_nightly, feature(coverage_attribute))]
 
 #[cfg(all(feature = "async", not(async_supported)))]
 compile_error!(r#"The "async" feature requires Rust compiler version 1.85 or later."#);
@@ -332,7 +331,6 @@ fn dedot<P: AsRef<Path>>(path: P) -> PathBuf {
 }
 
 #[cfg(test)]
-#[cfg_attr(coverage_nightly, coverage(off))]
 mod test {
     use super::{LitterTray, dedot};
     use std::{
@@ -494,7 +492,6 @@ mod test {
  */
 cfg_if::cfg_if! { if #[cfg(async_supported)] {
 #[cfg(all(test, feature = "async", async_supported))]
-#[cfg_attr(coverage_nightly, coverage(off))]
 mod test_async {
     #[allow(unused_imports)]
     use crate::LitterTray;
