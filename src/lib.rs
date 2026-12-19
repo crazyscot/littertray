@@ -144,12 +144,6 @@ impl LitterTray {
     /// - F: Closure function. This is usually inferred.
     /// - R: The Result type returned by the closure on success. This is usually inferred.
     ///
-    /// # Panics
-    ///
-    /// If the global lock was poisoned by a panic in a previous closure.
-    /// (This can only happen with the `async` feature is _not_ activated.
-    /// See [`Mutex#poisoning`](std::sync::Mutex#poisoning)).
-    ///
     /// # Example
     ///
     /// ```rust
@@ -174,22 +168,20 @@ impl LitterTray {
             saved_cwd: std::env::current_dir()?,
         };
         std::env::set_current_dir(tray.directory())?;
-        let outcome = f(&mut tray);
+        // Catching the panic allows us to avoid poisoning the global mutex in case of a panic.
+        let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(&mut tray)));
         drop(tray); // Force cleanup & reset of working directory before we release the lock
         drop(guard);
-        outcome
+        match outcome {
+            Ok(val) => val,
+            Err(panic) => std::panic::resume_unwind(panic),
+        }
     }
 
     /// Runs a closure in a sandbox, passing the sandbox to the closure.
     ///
     /// This is a convenience wrapper for [`LitterTray::try_with`] which returns nothing.
     /// The closure must return nothing.
-    ///
-    /// # Panics
-    ///
-    /// If the global lock was poisoned by a panic in a previous closure.
-    /// (This can only happen with the `async` feature is _not_ activated.
-    /// See [`Mutex#poisoning`](std::sync::Mutex#poisoning)).
     ///
     /// # Example
     ///
@@ -225,6 +217,7 @@ impl LitterTray {
         };
         std::env::set_current_dir(tray.directory())?;
         let outcome = f(&mut tray).await;
+        // In the event of a panic, the tokio mutex does _not_ poison, so we do not need the catch/resume unwind logic here.
         drop(tray); // Force cleanup & reset of working directory before we release the lock
         drop(guard);
         outcome
@@ -341,7 +334,7 @@ fn dedot<P: AsRef<Path>>(path: P) -> PathBuf {
 #[cfg(test)]
 #[cfg_attr(coverage_nightly, coverage(off))]
 mod test {
-    use super::{dedot, LitterTray};
+    use super::{LitterTray, dedot};
     use std::{
         fs,
         path::{Path, PathBuf},
@@ -430,9 +423,10 @@ mod test {
             Ok(res)
         })
         .unwrap_err();
-        assert!(e
-            .to_string()
-            .contains("requested path is outside of the sandbox"));
+        assert!(
+            e.to_string()
+                .contains("requested path is outside of the sandbox")
+        );
         // but this has been coerced to anyhow, so we cannot match it against crate::Error.
     }
 
@@ -463,11 +457,7 @@ mod test {
     }
 
     #[test]
-    #[ignore = "broken"]
     fn panic_in_closure_propagates() {
-        // CAUTION: When run in sync mode, this test poisons the global mutex. Later tests will fail!
-        // rusty_fork incurs the race condition described above.
-        // Omit this test from CI, until we can figure out a proper solution.
         let r = std::panic::catch_unwind(|| {
             LitterTray::run(|_| {
                 panic!("at the disco");
