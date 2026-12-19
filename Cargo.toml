@@ -15,12 +15,11 @@ edition = "2021"
 [features]
 ## Enables support for async closures with the tokio runtime.
 ## This feature requires rust 1.85.
-async = ["dep:tokio"]
+async = ["dep:tokio", "tokio?/sync"]
 
 [dependencies]
-# tokio sync is needed with -F async
 # N.B. tokio 1.54 requires MSRV 1.85
-tokio = { optional = true, version = "1.53", features = ["sync"] }
+tokio = { optional = true, version = "1.53" }
 anyhow = "1.0.105"
 cfg-if = "1.0"
 document-features = "0.2.12"
